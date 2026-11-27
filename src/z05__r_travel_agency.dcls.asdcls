@@ -1,0 +1,9 @@
+@EndUserText.label: 'Travel Agency Access Control'
+@MappingRole: true
+define role Z05__R_TRAVEL_AGENCY {
+    grant 
+        select
+            on Z05_R_Travel
+        where
+            (AgencyId) = aspect pfcg_auth(/LRN/AGCY,/LRN/AGCY, ACTVT = '03');                      
+}

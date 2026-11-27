@@ -1,0 +1,26 @@
+@AccessControl.authorizationCheck: #MANDATORY
+@EndUserText.label: 'Root View Flight Travel Model Group 05'
+define root view entity Z05_R_Travel
+  as select from z05_travel
+  composition [0..*] of Z05_R_TRAVELITEM as _TravelItem
+{
+  key agency_id                                      as AgencyId,
+  key travel_id                                      as TravelId,
+      description                                    as Description,
+      customer_id                                    as CustomerId,
+      begin_date                                     as BeginDate,
+      end_date                                       as EndDate,
+      dats_days_between ( begin_date, end_date ) + 1 as Duration,
+      status                                         as Status,
+      @Semantics.systemDateTime.createdAt: true
+      created_at                                     as CreateAt,
+      @Semantics.user.createdBy: true
+      created_by                                     as CreateBy,
+      @Semantics.systemDateTime.lastChangedAt: true
+      changed_at                                     as ChangedAt,
+      @Semantics.user.lastChangedBy: true
+      changed_by                                     as ChangedBy,
+      @Semantics.systemDateTime.localInstanceLastChangedAt: true
+      loc_changed_at                                 as LocChangedAt,
+      _TravelItem
+}

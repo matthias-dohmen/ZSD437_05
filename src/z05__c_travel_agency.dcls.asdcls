@@ -1,0 +1,11 @@
+@EndUserText.label: 'Travel Agency Access Control'
+@MappingRole: true
+define role Z05__C_TRAVEL_AGENCY {
+    grant
+        select
+            on
+                Z05_C_TRAVEL
+                    where
+                        inheriting conditions from entity Z05_R_Travel;
+                        
+}

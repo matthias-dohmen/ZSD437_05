@@ -1,0 +1,42 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+extensible;
+define behavior for Z05_C_Travel alias Travel
+use etag
+{
+  use action adjustDuration;
+  use create;
+  use update;
+  use delete;
+  use action cancel_travel;
+
+  use action checkCustomer;
+
+  use association _TravelItem { create; with draft; }
+
+  side effects
+  {
+    determine action checkCustomer
+    executed on field customerID
+    affects messages;
+
+  }
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+}
+define behavior for Z05_C_TRAVELITEM
+use etag
+extensible
+{
+  use update;
+  use delete;
+
+  use association _Travel { with draft; }
+
+}
